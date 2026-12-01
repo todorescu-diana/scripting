@@ -56,7 +56,7 @@ if [[ ${#files[@]} -gt 0 ]]; then
 
 	# Create each file
 	for file in "${files[@]}"; do
-		echo -e "\t Creating filee [ $file ]..."
+		echo -e "\t Creating file [ $file ]..."
 		touch "$file"
 		echo -e "\t Created file [ $file ]."
 	done
