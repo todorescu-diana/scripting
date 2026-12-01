@@ -4,13 +4,28 @@
 # Description: Creates a custom directory structure containing empty files and directories given as input.
 # Usage: create_directory_structure.sh [...OPTIONS]
 # Options:
+# -h: Display help message.
 # -n [directory_name]: Directory name.
 # -f [...file_names]: Names of empty files to be created inside the directory (separated by space: file1 file2 file3).
 # -d [...directory_names]: Names of empty directories to be created inside the directory (spearated by space: dir1 dir2 dir3).
 
+# Usage
+usage() {
+	echo "Usage: $0 [...OPTIONS]"
+	echo
+	echo "Options:"
+	echo -e "\t-h\t\t\t\tDisplay help message"
+	echo -e "\t-n [directory_name]\t\tDirectory name"
+	echo -e "\t-f [...file_names]\t\tNames of empty files to be created inside the directory (separated by space: file1 file2 file3)"
+	echo -e "\t-d [...directory_names]\t\tNames of empty directories to be created inside the directory (spearated by space: dir1 dir2 dir3)"
+	exit 0
+}
+
 # Read flags
 while [[ $# -gt 0 ]]; do		# $#: number of remaining arguments 
-	case "$1" in		# $opt is the current option
+	case "$1" in
+		-h)	usage
+			;;
 		-n)
 			name="$2"
 			shift 2		# shift everything left by 2 positions
@@ -56,7 +71,7 @@ if [[ ${#files[@]} -gt 0 ]]; then
 
 	# Create each file
 	for file in "${files[@]}"; do
-		echo -e "\t Creating filee [ $file ]..."
+		echo -e "\t Creating file [ $file ]..."
 		touch "$file"
 		echo -e "\t Created file [ $file ]."
 	done
